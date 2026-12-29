@@ -2,7 +2,9 @@
  * @file Date util tests.
  */
 
-const { getCalendarDays, getDateRange } = require('../../src/utils/date');
+import { describe, it, expect } from 'vitest';
+
+import { getCalendarDays, getDateRange } from '../../src/utils/date.js';
 
 describe('Date util', () => {
   it('Should return calendar days for a date range', () => {

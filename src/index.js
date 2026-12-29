@@ -2,14 +2,11 @@
  * @file App entrypoint.
  */
 
-/* eslint-disable no-console */
+import fs from 'node:fs';
+import { render } from 'ink';
 
-const fs = require('fs');
-const React = require('react');
-const { render } = require('ink');
-const importJsx = require('import-jsx');
-
-const { initCli, getCliOptions } = require('./utils/cli');
+import App from './components/App.js';
+import { initCli, getCliOptions } from './utils/cli.js';
 
 initCli();
 
@@ -20,8 +17,6 @@ if (!fs.existsSync(repoPath)) {
 
   process.exit();
 }
-
-const App = importJsx('./components/App');
 
 render(
   <App

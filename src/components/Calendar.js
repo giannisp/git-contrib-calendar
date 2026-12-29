@@ -2,18 +2,15 @@
  * @file Calendar component.
  */
 
-const React = require('react');
-const PropTypes = require('prop-types');
-const { Box, Text, Newline } = require('ink');
-const groupBy = require('lodash.groupby');
-const uniqBy = require('lodash.uniqby');
-const maxBy = require('lodash.maxby');
-const importJsx = require('import-jsx');
+import { useEffect, useState } from 'react';
+import { Box, Text, Newline } from 'ink';
+import groupBy from 'lodash.groupby';
+import uniqBy from 'lodash.uniqby';
+import maxBy from 'lodash.maxby';
 
-const { getLog } = require('../services/git');
-const { getCalendarDays, DAY_NAMES, MONTH_NAMES } = require('../utils/date');
-
-const CalendarDay = importJsx('./CalendarDay');
+import { getLog } from '../services/git.js';
+import { getCalendarDays, DAY_NAMES, MONTH_NAMES } from '../utils/date.js';
+import CalendarDay from './CalendarDay.js';
 
 /**
  * Return the months data for display purposes.
@@ -28,6 +25,7 @@ const getMonths = (days) => {
     (calendarDay) => `${calendarDay.year}-${calendarDay.monthIndex}`,
   ).map(({ monthIndex, year }) => ({
     monthIndex,
+    year,
     daysCount: days.filter(
       (calendarDay) =>
         calendarDay.monthIndex === monthIndex && calendarDay.year === year,
@@ -57,9 +55,9 @@ const getCalendarDaysWithCommitCounts = (calendarDays, commits) => {
 };
 
 const Calendar = ({ repoPath, dateFrom, dateTo, year, author }) => {
-  const [commits, setCommits] = React.useState(null);
+  const [commits, setCommits] = useState(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const fetchCommits = async () => {
       const options = {
         '--since': dateFrom,
@@ -77,7 +75,7 @@ const Calendar = ({ repoPath, dateFrom, dateTo, year, author }) => {
     };
 
     fetchCommits();
-  }, []);
+  }, [repoPath, dateFrom, dateTo, author]);
 
   if (!commits) {
     return null;
@@ -92,14 +90,13 @@ const Calendar = ({ repoPath, dateFrom, dateTo, year, author }) => {
   return (
     <Box flexDirection="column">
       <Box marginLeft={4}>
-        {months.map(({ monthIndex }, index) => {
+        {months.map(({ monthIndex, year: monthYear }, index) => {
           const month = MONTH_NAMES[monthIndex];
           const marginLeft =
             index === 0 ? 0 : Math.max(1, months[index - 1].daysCount * 2 - 3);
 
           return (
-            // eslint-disable-next-line react/no-array-index-key
-            <Box key={`${monthIndex}-${index}`} marginLeft={marginLeft}>
+            <Box key={`${monthYear}-${monthIndex}`} marginLeft={marginLeft}>
               <Text>
                 {index === 0 && months[0].daysCount === 1
                   ? month.substring(0, 1)
@@ -135,12 +132,4 @@ const Calendar = ({ repoPath, dateFrom, dateTo, year, author }) => {
   );
 };
 
-Calendar.propTypes = {
-  repoPath: PropTypes.string.isRequired,
-  dateFrom: PropTypes.string.isRequired,
-  dateTo: PropTypes.string.isRequired,
-  year: PropTypes.number,
-  author: PropTypes.string,
-};
-
-module.exports = Calendar;
+export default Calendar;

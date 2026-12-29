@@ -2,20 +2,17 @@
  * @file App component.
  */
 
-const React = require('react');
-const PropTypes = require('prop-types');
-const { Box, Text } = require('ink');
-const importJsx = require('import-jsx');
+import { useEffect, useState } from 'react';
+import { Box, Text } from 'ink';
 
-const { isGitRepo } = require('../services/git');
-
-const RepoInfo = importJsx('./RepoInfo');
-const Calendar = importJsx('./Calendar');
+import { isGitRepo } from '../services/git.js';
+import Calendar from './Calendar.js';
+import RepoInfo from './RepoInfo.js';
 
 const App = ({ repoPath, dateFrom, dateTo, year, author }) => {
-  const [isRepo, setIsRepo] = React.useState();
+  const [isRepo, setIsRepo] = useState();
 
-  React.useEffect(() => {
+  useEffect(() => {
     const fetchIsGitRepo = async () => {
       const isRepoResult = await isGitRepo(repoPath);
 
@@ -23,7 +20,7 @@ const App = ({ repoPath, dateFrom, dateTo, year, author }) => {
     };
 
     fetchIsGitRepo();
-  }, []);
+  }, [repoPath]);
 
   if (typeof isRepo === 'undefined') {
     return null;
@@ -50,12 +47,4 @@ const App = ({ repoPath, dateFrom, dateTo, year, author }) => {
   );
 };
 
-App.propTypes = {
-  repoPath: PropTypes.string.isRequired,
-  dateFrom: PropTypes.string.isRequired,
-  dateTo: PropTypes.string.isRequired,
-  year: PropTypes.number,
-  author: PropTypes.string,
-};
-
-module.exports = App;
+export default App;

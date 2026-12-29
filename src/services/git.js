@@ -2,9 +2,9 @@
  * @file Git service.
  */
 
-const simpleGit = require('simple-git');
+import { simpleGit, GitConstructError } from 'simple-git';
 
-const { InvalidPathError } = require('../utils/errors');
+import { InvalidPathError } from '../utils/errors.js';
 
 /**
  * Return a git instance.
@@ -13,19 +13,17 @@ const { InvalidPathError } = require('../utils/errors');
  *
  * @return {Object} The git instance.
  */
-const getGit = (repoPath) => {
+export const getGit = (repoPath) => {
   try {
     return simpleGit(repoPath);
   } catch (error) {
-    if (error instanceof simpleGit.GitConstructError) {
+    if (error instanceof GitConstructError) {
       throw new InvalidPathError(repoPath);
     }
 
     throw error;
   }
 };
-
-exports.getGit = getGit;
 
 /**
  * Return if path is an actual git repository.
@@ -34,13 +32,11 @@ exports.getGit = getGit;
  *
  * @return {Promise<Boolean>} If path is a git repository.
  */
-const isGitRepo = async (repoPath) => {
+export const isGitRepo = async (repoPath) => {
   const git = getGit(repoPath);
 
   return git.checkIsRepo();
 };
-
-exports.isGitRepo = isGitRepo;
 
 /**
  * Return branch data.
@@ -50,13 +46,11 @@ exports.isGitRepo = isGitRepo;
  *
  * @return {Promise<Object>} The branch data.
  */
-const getBranch = async (repoPath, options) => {
+export const getBranch = async (repoPath, options) => {
   const git = getGit(repoPath);
 
   return git.branch(options);
 };
-
-exports.getBranch = getBranch;
 
 /**
  * Return log data.
@@ -66,10 +60,8 @@ exports.getBranch = getBranch;
  *
  * @return {Promise<Object>} The log data.
  */
-const getLog = async (repoPath, options) => {
+export const getLog = async (repoPath, options) => {
   const git = getGit(repoPath);
 
   return git.log(options);
 };
-
-exports.getLog = getLog;
