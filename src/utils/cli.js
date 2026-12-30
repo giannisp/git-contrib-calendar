@@ -2,16 +2,16 @@
  * @file CLI utils.
  */
 
-const path = require('path');
-const { program } = require('commander');
+import path from 'node:path';
+import { program } from 'commander';
 
-const pkg = require('../../package.json');
-const { getDateRange } = require('./date');
+import pkg from '../../package.json' with { type: 'json' };
+import { getDateRange } from './date.js';
 
 /**
  * Init command-line interface.
  */
-exports.initCli = () => {
+export const initCli = () => {
   program
     .option(
       '-p, --path <path>',
@@ -39,7 +39,7 @@ exports.initCli = () => {
  *
  * @return {Object} The options.
  */
-exports.getCliOptions = () => {
+export const getCliOptions = () => {
   const options = program.opts();
 
   const repoPath = path.resolve(options.path);

@@ -2,11 +2,11 @@
  * @file Date helpers.
  */
 
-const { DateTime, Interval } = require('luxon');
+import { DateTime, Interval } from 'luxon';
 
-exports.DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-exports.MONTH_NAMES = [
+export const MONTH_NAMES = [
   'Jan',
   'Feb',
   'Mar',
@@ -30,9 +30,9 @@ const DATE_FORMAT = 'yyyy-MM-dd';
  *
  * @return {Object} The date range data.
  */
-const getDateRange = (year) => {
-  let dateFrom = null;
-  let dateTo = null;
+export const getDateRange = (year) => {
+  let dateFrom;
+  let dateTo;
 
   if (year) {
     dateFrom = DateTime.fromObject({ year });
@@ -49,8 +49,6 @@ const getDateRange = (year) => {
   };
 };
 
-exports.getDateRange = getDateRange;
-
 /**
  * Return calendar days for a specific date range.
  *
@@ -59,7 +57,7 @@ exports.getDateRange = getDateRange;
  *
  * @return {Object[]} The day data.
  */
-const getCalendarDays = (dateFrom, dateTo) => {
+export const getCalendarDays = (dateFrom, dateTo) => {
   const interval = Interval.fromDateTimes(
     DateTime.fromFormat(dateFrom, DATE_FORMAT),
     DateTime.fromFormat(dateTo, DATE_FORMAT).plus({ days: 1 }),
@@ -74,5 +72,3 @@ const getCalendarDays = (dateFrom, dateTo) => {
     date: intervalDay.toFormat(DATE_FORMAT),
   }));
 };
-
-exports.getCalendarDays = getCalendarDays;

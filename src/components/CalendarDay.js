@@ -2,9 +2,7 @@
  * @file CalendarDay component.
  */
 
-const React = require('react');
-const PropTypes = require('prop-types');
-const { Box, Text } = require('ink');
+import { Box, Text } from 'ink';
 
 /**
  * Return the background color for the calendar day box.
@@ -35,8 +33,4 @@ const CalendarDay = ({ commitsCount }) => (
   </Box>
 );
 
-CalendarDay.propTypes = {
-  commitsCount: PropTypes.number.isRequired,
-};
-
-module.exports = CalendarDay;
+export default CalendarDay;

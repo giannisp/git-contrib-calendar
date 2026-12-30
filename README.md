@@ -33,6 +33,8 @@ git-contrib-calendar
 -   Node
 -   Ink
 -   React
+-   esbuild
 -   ESLint
+-   Vitest
 -   Prettier
 -   Commander CLI

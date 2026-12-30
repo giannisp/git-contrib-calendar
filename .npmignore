@@ -2,8 +2,9 @@
 .vscode
 img
 .editorconfig
-.eslintrc
 .nvmrc
 .prettierrc
-jest.config.js
+eslint.config.js
+vitest.config.js
+src
 test

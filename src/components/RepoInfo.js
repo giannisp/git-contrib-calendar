@@ -2,16 +2,15 @@
  * @file RepoInfo component.
  */
 
-const React = require('react');
-const PropTypes = require('prop-types');
-const { Text, Newline } = require('ink');
+import { useEffect, useState } from 'react';
+import { Text, Newline } from 'ink';
 
-const { getBranch } = require('../services/git');
+import { getBranch } from '../services/git.js';
 
 const RepoInfo = ({ repoPath }) => {
-  const [branch, setBranch] = React.useState(null);
+  const [branch, setBranch] = useState(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const fetchBranch = async () => {
       const branchData = await getBranch(repoPath);
 
@@ -19,7 +18,7 @@ const RepoInfo = ({ repoPath }) => {
     };
 
     fetchBranch();
-  }, []);
+  }, [repoPath]);
 
   if (!branch) {
     return null;
@@ -34,8 +33,4 @@ const RepoInfo = ({ repoPath }) => {
   );
 };
 
-RepoInfo.propTypes = {
-  repoPath: PropTypes.string.isRequired,
-};
-
-module.exports = RepoInfo;
+export default RepoInfo;
